@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WK Pool 2026 | Voetbalpoll</title>
+  <meta name="description" content="Maak je eigen WK voetbalpool, vul voorspellingen in en bekijk het klassement." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="#" class="brand"><span>⚽</span> WK Pool</a>
+      <div class="nav-links">
+        <a href="#uitleg">Uitleg</a>
+        <a href="#meedoen">Meedoen</a>
+        <a href="#klassement">Klassement</a>
+      </div>
+      <button class="btn small" id="openCreatePool">Maak pool</button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">WK voetbal 2026 • 48 landen • 104 wedstrijden</p>
+        <h1>Maak jouw eigen WK-pool en daag vrienden, familie of collega’s uit.</h1>
+        <p class="hero-text">Voorspel uitslagen, topscorer, wereldkampioen en strijd mee in het klassement. Simpel, snel en leuk voor iedere voetbalfan.</p>
+        <div class="hero-actions">
+          <a href="#meedoen" class="btn primary">Doe mee aan de demo-pool</a>
+          <button class="btn ghost" id="scrollRules">Bekijk puntentelling</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="countdown-label">Aftrap WK 2026</div>
+        <div class="countdown" id="countdown">-- dagen</div>
+        <div class="mini-stats">
+          <span><strong>3</strong> hostlanden</span>
+          <span><strong>16</strong> speelsteden</span>
+          <span><strong>48</strong> teams</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="uitleg">
+      <div class="section-heading">
+        <p class="eyebrow">Zo werkt het</p>
+        <h2>Een pool in 3 stappen</h2>
+      </div>
+      <div class="cards three">
+        <article class="card"><span class="icon">1</span><h3>Maak een pool</h3><p>Geef je pool een naam en deel de deelnamecode met je groep.</p></article>
+        <article class="card"><span class="icon">2</span><h3>Vul voorspellingen in</h3><p>Deelnemers voorspellen wedstrijduitslagen, finalist, topscorer en winnaar.</p></article>
+        <article class="card"><span class="icon">3</span><h3>Volg het klassement</h3><p>Na elke wedstrijd worden punten bijgewerkt en stijgt de spanning.</p></article>
+      </div>
+    </section>
+
+    <section class="section split" id="regels">
+      <div>
+        <p class="eyebrow">Puntentelling</p>
+        <h2>Eerlijk, duidelijk en spannend</h2>
+        <p>Deze demo gebruikt een eenvoudige puntentelling. Later kun je dit uitbreiden met automatische uitslagen, accounts en betaalde pools.</p>
+      </div>
+      <div class="rules">
+        <div><strong>5 punten</strong><span>Exacte uitslag goed</span></div>
+        <div><strong>3 punten</strong><span>Winnaar/gelijkspel goed</span></div>
+        <div><strong>10 punten</strong><span>Finalist goed voorspeld</span></div>
+        <div><strong>25 punten</strong><span>Wereldkampioen goed</span></div>
+      </div>
+    </section>
+
+    <section class="section app-section" id="meedoen">
+      <div class="section-heading">
+        <p class="eyebrow">Demo</p>
+        <h2>Vul jouw voorspelling in</h2>
+        <p>Deze eerste versie werkt lokaal in je browser. Ideaal als prototype om het idee te testen.</p>
+      </div>
+
+      <div class="app-grid">
+        <form class="poll-form" id="predictionForm">
+          <label>Naam deelnemer
+            <input type="text" id="name" placeholder="Bijv. Thijs" required />
+          </label>
+
+          <div class="match-card">
+            <div>
+              <strong>Openingswedstrijd</strong>
+              <span>Mexico - Zuid-Afrika</span>
+            </div>
+            <div class="score-inputs">
+              <input type="number" id="homeScore" min="0" max="20" value="2" aria-label="Score thuisteam" />
+              <span>-</span>
+              <input type="number" id="awayScore" min="0" max="20" value="1" aria-label="Score uitteam" />
+            </div>
+          </div>
+
+          <label>Wie wordt wereldkampioen?
+            <select id="champion">
+              <option>Nederland</option><option>Argentinië</option><option>Brazilië</option><option>Frankrijk</option><option>Spanje</option><option>Duitsland</option><option>Engeland</option><option>Anders</option>
+            </select>
+          </label>
+
+          <label>Topscorer van het toernooi
+            <input type="text" id="topscorer" placeholder="Bijv. Mbappé" />
+          </label>
+
+          <button class="btn primary full" type="submit">Voorspelling opslaan</button>
+        </form>
+
+        <aside class="preview-panel">
+          <h3>Poolcode</h3>
+          <p class="pool-code" id="poolCode">WK-2026</p>
+          <p>Deel deze code met deelnemers. In een latere versie wordt dit gekoppeld aan accounts en online opslag.</p>
+          <button class="btn ghost full" id="copyCode">Kopieer code</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="klassement">
+      <div class="section-heading row">
+        <div><p class="eyebrow">Live demo</p><h2>Klassement</h2></div>
+        <button class="btn danger small" id="resetBoard">Reset demo</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Naam</th><th>Voorspelling</th><th>Kampioen</th><th>Punten</th></tr></thead>
+          <tbody id="leaderboard"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="createPoolDialog">
+    <form method="dialog" class="dialog-card">
+      <h2>Nieuwe pool maken</h2>
+      <label>Naam van je pool
+        <input id="newPoolName" value="WK Pool met vrienden" />
+      </label>
+      <label>Eigen poolcode
+        <input id="newPoolCode" value="WK-2026" />
+      </label>
+      <menu>
+        <button class="btn ghost" value="cancel">Annuleren</button>
+        <button class="btn primary" id="savePool" value="default">Opslaan</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <p>WK Pool prototype • gebouwd als eerste versie voor een voetbalpoll-website.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
